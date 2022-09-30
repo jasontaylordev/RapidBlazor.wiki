@@ -134,4 +134,9 @@ Browse to your GitHub repository and select **Actions** and then the **deploy-we
 Create a self-signed certificate within Azure KeyVault for Identity Server token signing. Unfortunately, this is a manual step. Follow 
 these instructions; https://github.com/dotnet-presentations/blazor-workshop/blob/main/docs/10-publish-and-deploy.md#setup-a-signing-certificate-with-azure-key-vault.
 
-## Useful Resources
+## Resources
+The following resources are highly recommended:
+
+* [Blazor Workshop | .NET Presentations: Events in a Box!](https://github.com/dotnet-presentations/blazor-workshop)
+* [Deploy Azure resources by using Bicep and GitHub Actions | Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/bicep-github-actions/)
+* [Automate administrative tasks by using PowerShell - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/powershell/)
