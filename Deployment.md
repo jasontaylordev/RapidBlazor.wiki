@@ -1,6 +1,6 @@
 This page provides basic instructions on how to deploy apps built using the template. 
 
-The template includes a [built-in CI/CD workflow](https://github.com/jasontaylordev/CleanArchitectureBlazor/blob/main/.github/workflows/workflow.yml) to automatically build, test, and deploy your app. This workflow has been built using GitHub Actions, so in order to leverage it, you will first need to create a new GitHub repository for your project. Once complete, follow the steps below to setup your environment and deploy your app to Azure. If you run into any problems, be sure to review the resources included at the end of this page.
+The template includes a [built-in CI/CD workflow](https://github.com/jasontaylordev/CleanArchitectureBlazor/blob/main/.github/workflows/workflow.yml) to automatically build, test, and deploy your app. This workflow has been built using GitHub Actions, so in order to leverage it, you will first need to create a new GitHub repository for your project. Once complete, follow the steps below to set up your environment and deploy your app to Azure. If you run into any problems, be sure to review the resources included at the end of this page.
 
 ## Prerequisites
 Install the following before continuing:
@@ -131,8 +131,41 @@ Browse to your GitHub repository and select **Settings > Environments**. Create 
 Browse to your GitHub repository and select **Actions** and then the **deploy-website-end-to-end** workflow. The workflow can be triggered manually using the workflow_dispatch event trigger or automatically when you push a commit or tag.
 
 ## Configure the IdentityServer signing certificate
-Create a self-signed certificate within Azure KeyVault for Identity Server token signing. Unfortunately, this is a manual step. Follow 
-these instructions; https://github.com/dotnet-presentations/blazor-workshop/blob/main/docs/10-publish-and-deploy.md#setup-a-signing-certificate-with-azure-key-vault.
+Create a self-signed certificate within Azure KeyVault for Identity Server token signing. This is a manual process that must be completed for each environment, e.g. Test and Production. Once the certificate is set up in an environment, the process will not need to be repeated. I'd love to automate this process, so let me know if you can provide some guidance.
+
+In the Azure Portal, browse to the relevant key vault (e.g. kv-CleanArchitecturetest) and select **Certificates**, then select **Generate/Import** to create a new certificate.
+Complete the **Create a certificate** form as follows:
+  
+![image](https://user-images.githubusercontent.com/1988321/193486543-28bdd42d-6a49-4887-975f-af240c62513a.png)
+ 
+Note that **Subject** should match the value specified within **src/WebUI/Server/appsettings.json**, for example:
+
+![image](https://user-images.githubusercontent.com/1988321/193486812-67e4b4b5-466d-4be9-b138-befab11c2d72.png)
+
+Click **Create** and wait for the new self-signed certificate to be generated.
+
+Next, browse to the relevant app service and select **Certificates (preview)**, then select **Bring your own certificates (.pfx)**, and then click **Add certificate**. 
+Follow these steps:
+
+1. Set **Source** to *Import from Key Vault*
+2. Click **Select key vault certificate**
+3. Set the **Subscription**, **Key vault**, **Certificate** fields to the relevant values
+3. Click **Select** to select the signing certificate
+3. Click **Validate** and then **Add** to add the certificate to the app service
+ 
+Once the certificate has been added, copy the **Thumbprint** value into your clipboard.
+
+Next, you will add an application setting to make the certificate accessible to your application. 
+Within the app service, select **Configuration** and click **New application setting**. Specify as follows:
+
+* **Name**   _WEBSITE_LOAD_CERTIFICATES_
+* **Value**  _[certificate thumbprint]_
+
+Click **OK** to add the new setting and **Save** to save the changes are restart your application.
+Once the application has restarted, the application will be live.
+
+Ensure you repeat these steps for each environment, e.g. Test and Production.
+
 
 ## Resources
 The following resources are highly recommended:
