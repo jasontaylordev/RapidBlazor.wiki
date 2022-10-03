@@ -98,7 +98,7 @@ az role assignment create --assignee $testApplicationRegistrationAppId --role Co
 Next, create the production environment resource group and grant the workflow identity access:
 
 ```bash
-$productionResourceGroupResourceId=$(az group create --name CleanArchitectureProd --location australiaeast --query id --output tsv)
+$productionResourceGroupResourceId=$(az group create --name CleanArchitectureProduction --location australiaeast --query id --output tsv)
 
 az ad sp create --id $productionApplicationRegistrationObjectId
 														
